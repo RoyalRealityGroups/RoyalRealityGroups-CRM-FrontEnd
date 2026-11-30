@@ -103,7 +103,7 @@ const ProjectList: React.FC = () => {
         from_date: fromDate || undefined,
         to_date: toDate || undefined,
       };
-      const response = await apiClient.get('/api/masters/projects/export/', {
+      const response = await apiClient.get('/api/projects/export/', {
         params,
         responseType: 'blob',
       });
@@ -111,11 +111,12 @@ const ProjectList: React.FC = () => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Project_Report.${format === 'excel' ? 'xlsx' : 'pdf'}`;
+      link.download = `Projects_${format === 'excel' ? 'Report.xlsx' : 'Report.pdf'}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
+      success(`Exported as ${format.toUpperCase()}`);
     } catch {
       toastError(`Failed to export as ${format.toUpperCase()}`);
     }
