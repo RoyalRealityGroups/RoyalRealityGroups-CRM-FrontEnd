@@ -131,6 +131,7 @@ export interface LeadListParams {
   bucket?: string;
   lead_source?: string;
   assigned_employee_id?: string;
+  created_by_identifier?: string;
   ordering?: string;
   from_date?: string;
   to_date?: string;
