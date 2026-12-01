@@ -148,7 +148,7 @@ const RecentCallsCard = ({ isAdminView }: { isAdminView: boolean }) => {
   const [employees, setEmployees] = useState<EmployeeOption[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const colSpan = isAdminView ? 6 : 5;
+  const colSpan = isAdminView ? 7 : 6;
 
   useEffect(() => {
     let cancelled = false;
@@ -319,6 +319,7 @@ const RecentCallsCard = ({ isAdminView }: { isAdminView: boolean }) => {
               <TableCell sx={{ fontWeight: 600 }}>Time</TableCell>
               <TableCell sx={{ fontWeight: 600 }}>Lead</TableCell>
               {isAdminView && <TableCell sx={{ fontWeight: 600 }}>Called By</TableCell>}
+              <TableCell sx={{ fontWeight: 600 }}>Comment</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -382,6 +383,28 @@ const RecentCallsCard = ({ isAdminView }: { isAdminView: boolean }) => {
                         <Typography variant="body2">{call.called_by_name}</Typography>
                       </TableCell>
                     )}
+                    <TableCell sx={{ maxWidth: 240 }}>
+                      {call.comment ? (
+                        <Tooltip title={call.comment} placement="top-start" arrow>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
+                              maxWidth: 220,
+                              color: 'text.secondary',
+                              fontStyle: 'italic',
+                              cursor: 'default',
+                            }}
+                          >
+                            {call.comment}
+                          </Typography>
+                        </Tooltip>
+                      ) : (
+                        <Typography variant="body2" color="text.disabled">—</Typography>
+                      )}
+                    </TableCell>
                   </TableRow>
                 );
               })
